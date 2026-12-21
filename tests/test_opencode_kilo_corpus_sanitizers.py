@@ -103,6 +103,26 @@ def test_sanitizer_is_idempotent_and_preserves_native_media_evidence(
     assert "corpus-transition.mp4" in replay and "Cannot read binary file" in replay
 
 
+@pytest.mark.parametrize(
+    ("version", "accepted"),
+    [("1.17.20", True), ("1.19.4", True), ("1.18.9", False), ("1.19.5", False)],
+)
+def test_sanitizer_accepts_only_the_captured_opencode_releases(
+    version: str, accepted: bool
+) -> None:
+    sanitizer = load_script()
+    document = json.loads(fixture_path("opencode").read_text())
+    document["info"]["version"] = version
+
+    if accepted:
+        sanitizer.validate_document(document, format_name="opencode")
+    else:
+        with pytest.raises(
+            sanitizer.SanitizationError, match="expected opencode 1.17.20 or 1.19.4"
+        ):
+            sanitizer.validate_document(document, format_name="opencode")
+
+
 @pytest.mark.parametrize("format_name", ["opencode", "kilo"])
 def test_sanitizer_rejects_unknown_native_part_schema(format_name: str) -> None:
     sanitizer = load_script()

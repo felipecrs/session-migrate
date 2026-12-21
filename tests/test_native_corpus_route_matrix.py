@@ -305,6 +305,8 @@ def test_native_produced_source_to_every_target_route(
         ("1.19.4", True),
         ("2.0.22", True),
         ("2.0.23", True),
+        ("opencode v1.17.20", True),
+        ("opencode v1.19.4", True),
         ("opencode v2.0.23", True),
         ("1.19.5", False),
         ("1.19.4-nightly.abc123", False),

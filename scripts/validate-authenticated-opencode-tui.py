@@ -29,6 +29,7 @@ from typing import Any
 
 from session_migrate.jsonl import write_private_atomic
 
+# Release this manual check was last run against; independent of the adapter pin.
 PINNED_OPENCODE_VERSION = "1.17.20"
 FIRST_PROMPT = "Reply with exactly one short lowercase word and do not use tools."
 SECOND_PROMPT = "Reply with exactly one different short lowercase word and do not use tools."

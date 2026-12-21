@@ -75,6 +75,8 @@ def test_streamed_tool_source_retains_partial_input_through_portable_target(tmp_
         ("1.19.4", "1.19.4", False),
         ("1.19.5", "1.19.4", True),
         ("1.17.20", "1.19.4", False),
+        ("opencode v1.19.4", "1.19.4", False),
+        ("opencode v1.17.20", "1.19.4", False),
         ("2.0.22", "2.0.23", False),
         ("2.0.23", "2.0.23", False),
         ("opencode v2.0.23", "2.0.23", False),

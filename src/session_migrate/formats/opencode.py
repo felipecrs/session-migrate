@@ -31,7 +31,7 @@ OPENCODE_NATIVE_IMPORT_SUPPORTED = True
 # version strings fail the match instead of blowing up integer conversion.
 _LEGACY_MIN_VERSION = (19, 0)
 _LEGACY_VALIDATED_VERSION = (17, 20)
-_LEGACY_VERSION = re.compile(r"(?:opencode v)?1\.(\d{1,9})\.(\d{1,9})(?:[-+][0-9A-Za-z.-]+)?")
+_LEGACY_VERSION = re.compile(r"(?:opencode v)?1\.([0-9]{1,9})\.([0-9]{1,9})(?:[-+][0-9A-Za-z.-]+)?")
 VALIDATED_LEGACY_VERSIONS = frozenset({"1.17.20", PINNED_OPENCODE_VERSION})
 OPENCODE_IMPORT_MEDIA_TYPES = {"image/gif", "image/jpeg", "image/png", "image/webp"}
 MAX_NATIVE_BYTES = 256 * 1024 * 1024
@@ -76,7 +76,7 @@ def validated_version(value: str) -> bool:
     """Whether a release is one of the exactly validated 1.x or 2.0.x versions."""
 
     return (
-        value in VALIDATED_LEGACY_VERSIONS
+        value.removeprefix("opencode v") in VALIDATED_LEGACY_VERSIONS
         or opencode_v2.version(value) in opencode_v2.VALIDATED_VERSIONS
     )
 

@@ -121,8 +121,8 @@ OpenCode source transfer and target import accept the historically validated
 `1.17.20` release, 1.x releases `1.19.0`
 and later, plus the `2.0.x` transfer schema family. Every accepted 1.x release
 keeps the same public bundle shape; exact releases beyond the validated
-set (`1.17.20`, `1.19.4`) receive warnings. Prerelease-suffixed versions, such
-as `1.19.4-nightly.abc123`, are accepted the same way as their base release.
+set (`1.17.20`, `1.19.4`) receive warnings, including prerelease-suffixed
+versions such as `1.19.4-nightly.abc123`.
 Legacy commands use `export`/`import --pure`;
 v2 uses `session export`/`session import --standalone`. Native target import
 detects the installed CLI; convert-only defaults to legacy unless

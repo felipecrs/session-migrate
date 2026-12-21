@@ -12,12 +12,8 @@ here. Native format compatibility is documented separately in
   family that keeps the same public `export`/`import` bundle shape, with the
   pinned adapter version moved to `1.19.4`. The historically validated
   `1.17.20` release remains accepted. Exact releases beyond the validated set
-  (`1.17.20`, `1.19.4`) convert with warnings; prerelease-suffixed 1.x and
-  2.0.x versions (for example `1.19.4-nightly.abc123`) are accepted the same
-  way as their base release. Oversized malformed version strings are now
-  rejected as unsupported instead of crashing.
-- Fix the stale native CI test selector for the renamed OpenCode loopback
-  resume test.
+  (`1.17.20`, `1.19.4`) convert with warnings, including prerelease-suffixed
+  1.x and 2.0.x versions such as `1.19.4-nightly.abc123`.
 
 ## 0.13.0 - 2026-11-16
 
