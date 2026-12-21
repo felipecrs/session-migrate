@@ -534,16 +534,8 @@ def convert_session(session: Session, options: ConversionOptions) -> ConversionA
             "selected OpenCode 2.0 transfer schema; exact target release differs "
             "from the validated native integration release"
         )
-    target_validated = (
-        observed_target == pinned_target
-        or (
-            target_format == TargetFormat.OPENCODE
-            and observed_target in opencode_v2.VALIDATED_VERSIONS
-        )
-        or (
-            target_format == TargetFormat.OPENCODE
-            and observed_target in opencode.VALIDATED_LEGACY_VERSIONS
-        )
+    target_validated = observed_target == pinned_target or (
+        target_format == TargetFormat.OPENCODE and opencode.validated_version(observed_target)
     )
     if not target_validated:
         warnings.append(
@@ -615,16 +607,9 @@ def convert_session(session: Session, options: ConversionOptions) -> ConversionA
         }[session.source_format]
         if session.source_format == AgentFormat.OPENCODE and opencode.is_v2(session.cli_version):
             pinned_source = opencode_v2.VALIDATED_VERSION
-        source_validated = (
-            session.cli_version == pinned_source
-            or (
-                session.source_format == AgentFormat.OPENCODE
-                and session.cli_version in opencode.VALIDATED_LEGACY_VERSIONS
-            )
-            or (
-                session.source_format == AgentFormat.OPENCODE
-                and opencode_v2.version(session.cli_version) in opencode_v2.VALIDATED_VERSIONS
-            )
+        source_validated = session.cli_version == pinned_source or (
+            session.source_format == AgentFormat.OPENCODE
+            and opencode.validated_version(session.cli_version)
         )
         if not source_validated:
             warnings.append(

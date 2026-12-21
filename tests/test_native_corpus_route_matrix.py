@@ -23,7 +23,7 @@ from native_corpus.route_oracle import (
 
 from session_migrate.conversion import ConversionOptions, convert_session
 from session_migrate.formats import claude
-from session_migrate.model import Event, EventKind, Provenance, Role, TargetFormat
+from session_migrate.model import AgentFormat, Event, EventKind, Provenance, Role, TargetFormat
 
 CORPUS_ROOT = Path(__file__).parent / "native_corpus" / "v1"
 FORMAT_NAMES = tuple(sorted(EXPECTED_FORMATS))
@@ -296,3 +296,35 @@ def test_native_produced_source_to_every_target_route(
     assert observation.native_record_count == artifact.native_record_count
     assert artifact.target_format.value == target_name
     assert artifact.native_record_count > 0
+
+
+@pytest.mark.parametrize(
+    ("cli_version", "validated"),
+    [
+        ("1.17.20", True),
+        ("1.19.4", True),
+        ("2.0.22", True),
+        ("2.0.23", True),
+        ("opencode v2.0.23", True),
+        ("1.19.5", False),
+        ("1.19.4-nightly.abc123", False),
+        ("2.0.24", False),
+    ],
+)
+@pytest.mark.parametrize("target", [TargetFormat.CODEX, TargetFormat.OPENCODE])
+def test_warning_oracle_matches_converter_for_opencode_source_versions(
+    cli_version: str, validated: bool, target: TargetFormat, tmp_path: Path
+) -> None:
+    claude_source = claude.parse(
+        Path(__file__).parent / "fixtures" / "claude-2.1.209" / "basic.jsonl"
+    )
+    source = replace(claude_source, source_format=AgentFormat.OPENCODE, cli_version=cli_version)
+
+    artifact = convert_session(
+        source,
+        ConversionOptions(target_format=target, session_id=TARGET_UUID, cwd=tmp_path),
+    )
+
+    codes = [warning["code"] for warning in artifact.warnings]
+    assert ("unvalidated_source_version" in codes) is not validated
+    assert_artifact_warning_contract(artifact, same_format=target == TargetFormat.OPENCODE)

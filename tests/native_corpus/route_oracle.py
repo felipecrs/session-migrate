@@ -496,7 +496,7 @@ def assert_artifact_warning_contract(artifact: ConversionArtifact, *, same_forma
     if (
         artifact.source.source_format.value == "opencode"
         and artifact.source.cli_version
-        and artifact.source.cli_version not in opencode.VALIDATED_LEGACY_VERSIONS
+        and not opencode.validated_version(artifact.source.cli_version)
     ):
         expected_other.append("unvalidated_source_version")
     if other_codes != expected_other:

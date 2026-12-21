@@ -72,6 +72,15 @@ def is_legacy(value: str | None) -> bool:
     return parsed == _LEGACY_VALIDATED_VERSION or parsed >= _LEGACY_MIN_VERSION
 
 
+def validated_version(value: str) -> bool:
+    """Whether a release is one of the exactly validated 1.x or 2.0.x versions."""
+
+    return (
+        value in VALIDATED_LEGACY_VERSIONS
+        or opencode_v2.version(value) in opencode_v2.VALIDATED_VERSIONS
+    )
+
+
 def supported_version(value: str | None) -> bool:
     """Whether a source or target CLI version is accepted: 1.17.20, 1.19+ 1.x, or 2.0.x.
 
